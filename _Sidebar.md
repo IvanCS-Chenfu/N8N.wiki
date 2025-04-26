@@ -1,5 +1,5 @@
 - [N8N](https://github.com/IvanCS-Chenfu/N8N/wiki)
    - [Instalación e Inicio](https://github.com/IvanCS-Chenfu/N8N/wiki/Istalaci%C3%B3n-e-Inicio)
-   - [Utilización de APIs](https://github.com/IvanCS-Chenfu/N8N/wiki/Obtenci%C3%B3n-de-Credenciales)
+   - [Utilización de APIs](https://github.com/IvanCS-Chenfu/N8N/wiki/Utilizaci%C3%B3n-de-APIs)
    - [Ejemplos de FLujos]()
 - [Home](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)
