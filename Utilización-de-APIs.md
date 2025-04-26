@@ -63,6 +63,32 @@ La mayoria de APIs que vamos a utilizar necesitan una url de dominio seguro (HTT
 
 ### Instalación
 En una terminal de ubuntu ejecutamos los siguientes comandos
+
+Actualiza el sistema:
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+Descarga el ejecutable:
+```bash
+wget -O cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+```
+
+Dale permisos de ejecución:
+```bash
+chmod +x cloudflared
+```
+
+Mueve el binario a /usr/local/bin para tenerlo disponible globalmente:
+```bash
+sudo mv cloudflared /usr/local/bin/
+```
+
+Comprueba que todo esté bien instalado:
+```bash
+cloudflared --version
+```
+
 ### Cambio de Alias
 
 ### Flujo de Automatización
