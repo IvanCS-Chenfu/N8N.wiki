@@ -119,7 +119,13 @@ stop_n8n
 status_n8n
 ```
 
-### 5. Abrir N8N
+
+## Máquina Virtual Ubuntu
+Si en vez de utilizar un sistema ubuntu original es utilizado una máquina virtual, la instalación es exáctamente igual.
+Sin embargo, es necesario configurar la red de la máquina virtual como "Bridge" o como "Port Forwarding".
+
+# Iniciar N8N
+
 Una vez iniciado el servido N8N deberemos abrirlo en el navegador con el fin de poder crear y editar nuestros flujos
 Para ello buscamos nuestra ip en la terminal con 
 ```bash
@@ -131,7 +137,3 @@ Finalmente en el buscador del navegador se escribirá
 ```
 http://[IP-ubuntu]:5678
 ```
-
-## Máquina Virtual Ubuntu
-Si en vez de utilizar un sistema ubuntu original es utilizado una máquina virtual, la instalación es exáctamente igual.
-Sin embargo, es necesario configurar la red de la máquina virtual como "Bridge" o como "Port Forwarding".
