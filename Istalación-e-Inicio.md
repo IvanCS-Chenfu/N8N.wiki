@@ -133,3 +133,5 @@ http://[IP-ubuntu]:5678
 ```
 
 ## Máquina Virtual Ubuntu
+Si en vez de utilizar un sistema ubuntu original es utilizado una máquina virtual, la instalación es exáctamente igual.
+Sin embargo, es necesario configurar la red de la máquina virtual como "Bridge" o como "Port Forwarding".
