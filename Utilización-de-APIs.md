@@ -8,7 +8,7 @@ Comenzaremos el chat escribiendo ```/newbot``` y seguiremos con los pasos como n
 
 ![image](https://github.com/user-attachments/assets/f632fa75-5c4f-40e7-8197-644a968e2465)
 
-Una vez creado el bot le daremos al primer enlace del último mensaje (en el caso de la imagen anterior: t.me/Probando_N8N_bot)
+Una vez creado el bot le daremos al primer enlace del último mensaje, en el caso de la imagen anterior: ```t.me/Probando_N8N_bot```
 
 Ya dentro del bot le damos al botón de "Start" (en caso de que no haya, escribimos "/start"). Tras el comando escribiremos cualquier mensaje para que el bot sepa de donde vienen los mensajes.
 
@@ -33,11 +33,48 @@ Al ponerlos en fila haremos que cuando N8N reciba un mensaje desde telegram, env
 
 ![image](https://github.com/user-attachments/assets/fabd8ccc-9695-4536-97d4-ce37623bd7e9)
 
+Para utilizar un nodo trigger de telegram es necesario utilizar una url segura (https). Al utilizar n8n utilizamos la url ```http://localhost:5678```. Para cambiarla a una url segura necesitaremos crear un puente utilizando [cloudflared](https://github.com/cloudflare/cloudflared). La instalación de "cloudflared" se encuentrá al final de esta página.
+Una vez instalado añadimos el siguiente alias.
+```bash
+nano ~/.bash_aliases
+```
+```bash
+Tú dijiste:
+alias cloudflared_n8n='
+pkill -f "cloudflared tunnel" 2>/dev/null
+echo "🌐 Iniciando nuevo túnel con Cloudflared..."
+cloudflared tunnel --url http://localhost:5678 > ~/.cloudflared_log.txt 2>&1 &
+
+echo "⌛ Esperando a que se genere la URL..."
+while true; do
+  URL=$(grep -a -o "https://[a-zA-Z0-9.-]*\.trycloudflare\.com" ~/.cloudflared_log.txt | head -n 1)
+  if [[ -n "$URL" ]]; then
+    echo "✅ URL detectada: $URL"
+    break
+  fi
+  sleep 1
+done
+
+pm2 delete n8n 2>/dev/null
+
+WEBHOOK_URL=$URL \
+N8N_EDITOR_BASE_URL=$URL \
+N8N_HOST=$(echo $URL | sed "s~https://~~") \
+pm2 start n8n --name n8n
+
+pm2 save
+'
+```
+Una vez escrito pulsaremos ```Ctrl + O``` y luego ```Enter``` para guardar el archivo y, finalmente, ```Ctrl + X``` para cerrarlo
+El alias ```cloudflared_n8n``` hace lo siguiente
+- Mata cualquier proceso previo de cloudflared
+- Inicia un nuevo tunel y espera hasta capturar la URL pública HTTPS
+- Reinicia n8n completamente añadida la nueva URL
 
 ## Añadir las Credenciales a los Nodos
 Como se observa en la última imagen, hay unas exclamaciones en los nodos (advirtiendo de que hay un error). Esto es debido a que no hemos añadido las credenciales anteriores (el token).
 
-P̀ara añadirlas, entraremos dentro de cualquiera de los nodos. Una vez dentro crearemos una nueva credencial.
+Para añadirlas, entraremos dentro de cualquiera de los nodos. Una vez dentro crearemos una nueva credencial.
 
 ![image](https://github.com/user-attachments/assets/6c671e8e-2b0b-49d6-900f-387ee0fd1ae6)
 
