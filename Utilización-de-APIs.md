@@ -93,6 +93,8 @@ El flujo anterior se ha completado y los campos del nodo "send Message" se han c
 
 Esto hace que el bot de telegram devuelva el mismo mensaje que el usuario le haya enviado.
 (Al ejecutar un flujo, se puede observar todo lo que ha ocurrido en él en la pestaña superior de "Executions")
+![image](https://github.com/user-attachments/assets/40b1fc78-b907-470e-b626-32beacd79161)
+
 
 # Whatsapp
 # Open AI
