@@ -99,6 +99,56 @@ Esto hace que el bot de telegram devuelva el mismo mensaje que el usuario le hay
 
 
 # Whatsapp
+## Twilio
+[Twilio](https://es.wikipedia.org/wiki/Twilio) va a ser nuestra API para conectarnos con Whatsapp.
+Para utilizarla deberemos acceder a [https://www.twilio.com/](https://www.twilio.com/) y registrarnos tanto con nuestro correo como nuestro teléfono.
+Para poder utilizarlo como chat, una vez dentro de TWilio accede a: Account Dashbpard > Develop > Messaging > Try it out > Send a WhatsApp message
+
+![image](https://github.com/user-attachments/assets/17f12ae3-c632-496a-a145-5df8bd36e285)
+
+En el apartado "Sandbox" agrega al número de teléfono que te pone y una vez tengas el chat de whatsapp con él, escribele el mensaje que pone debajo (algo parecido a ```join bright-tiger```)
+
+## Nodos en N8N
+Una vez registrados se utilizarán 2 nodos al igual que en telegram (uno para recibir mensajes y otro para enviarlos).
+
+![image](https://github.com/user-attachments/assets/6ca2171a-3344-4d5b-8239-1bf8e23cab7a)
+
+### Nodo Webhook
+Este nodo activará el flujo al enviar un mensaje al chat que tenemos con Twilio. 
+Para ello, tendremos que configurarlo de la siguiente manera.
+
+![image](https://github.com/user-attachments/assets/08f021ae-8ccc-458d-a176-02ea75a8c5ad)
+
+Por otro lado, en Twilio deberemos configurar a que URL llamar cuando escribamos un mensaje en el chat de Twilio. Para ello volveremos a Twilio > Account Dashbpard > Develop > Messaging > Try it out > Send a WhatsApp message. Aquí añadiremos en el campo "POST" la URL dada por cloudflared a la que le añadiremos ```/webhook/whatsapp-in```
+
+![image](https://github.com/user-attachments/assets/6f8c303a-7d18-4d07-9ee5-0aa0676ffea0)
+
+![image](https://github.com/user-attachments/assets/b4e67237-6155-4697-bd45-73a859b1179f)
+
+Con todo esto, cuando escribamos en el chat de Twilio se iniciará el flujo.
+
+### Nodo Http Request
+Este nodo enviará desde N8N un mensaje a nuestro chat de Whatsapp.
+Para ello deberemos configurarlo de la siguiente manera.
+
+![image](https://github.com/user-attachments/assets/23c5ca6d-a231-475b-bffa-70edaa7fb3ec)
+![image](https://github.com/user-attachments/assets/bd6d8506-0074-43d4-8460-dd9906cacff3)
+
+La URL tendrá el siguiente formato
+```
+https://api.twilio.com/2010-04-01/Accounts/<Account SID>/Messages.json
+```
+La credencial tendrá el siguiente formato
+- Username: Account SID
+- Password: Auth Token
+
+Tanto la SID como el Token se encuentran en Twilio > Account Dashboard.
+
+## Automatización
+Utilizando Twilio no se puede automatizar el hecho de poner la URL nueva dada por "cloudflared" en el campo POST anteriormente mencionado.
+Ha de ponerse de forma manual.
+
+## Prueba
 # Open AI
 # Google Drive
 # Banco
