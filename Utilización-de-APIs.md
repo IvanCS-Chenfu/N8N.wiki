@@ -65,7 +65,8 @@ pm2 start n8n --name n8n
 pm2 save
 '
 ```
-Una vez escrito pulsaremos ```Ctrl + O``` y luego ```Enter``` para guardar el archivo y, finalmente, ```Ctrl + X``` para cerrarlo
+Una vez escrito pulsaremos ```Ctrl + O``` y luego ```Enter``` para guardar el archivo y, finalmente, ```Ctrl + X``` para cerrarlo.
+
 El alias ```cloudflared_n8n``` hace lo siguiente
 - Mata cualquier proceso previo de cloudflared
 - Inicia un nuevo tunel y espera hasta capturar la URL pública HTTPS
