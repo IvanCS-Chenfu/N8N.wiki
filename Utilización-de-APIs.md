@@ -155,6 +155,30 @@ Los nodos se han configurado como se ha dicho anteriormente. Prueba de ello es l
 
 
 # Open AI
+## Obtención de Credenciales y Uso
+Antes de nada hay que decir que el uso de la API de Open AI no es gratuita. Y además, el hecho de tener el ChatGPT premium no significa que hayas pagado la API.
+
+Una vez sabido esto deberemos registrarnos en [OpenAI Platflorm](https://platform.openai.com/signup).
+Ya registrados creamos una nueva [API key](https://platform.openai.com/account/api-keys)
+Esta key no se volverá a mostrar. Si se pierde se debera borrar y crear otra. 
+Finalmente habrá que [pagar](https://platform.openai.com/account/billing/overview). La API de Open AI cobra por palabra enviada y recibida. Sin embargo, los precios son muy bajos (se pueden observar en la Web). Es recomendable aportar un 5€ y rellenar el bote cuando no te deje enviar más mensajes. Una vez pulsado el enlace, haz click en "Set up paid account".
+
+## Nodo
+Una vez añadido en nodo "AI Agent" se puede añadir el modelo de Open AI. Al introducirse en él se añadirán las credenciales (la API key obtenida anteriomente).
+
+![image](https://github.com/user-attachments/assets/02e02a1a-3cbf-4247-8ce9-bf0379783551)
+
+El nodo "AI Agent tiene 4 entradas. Estás entradas son las siguientes.
+- Prompt a enviar al modelo de IA.
+. Modelo de IA a utilizar (en este caso Open AI)
+- Memoria (podemos hacer que recuerde las últimas "X" conversaciones)
+- Herramientas (para apoyarse en su respuesta puede utilizar una hoja de cálculo, Wikipedia...)
+
+## Pruebas
+Se puede observaro como para responder el segundo mensaje tiene la información del primero.
+
+![image](https://github.com/user-attachments/assets/6947563e-e041-48ed-a96d-91970fb2f938)
+
 # Google Drive
 # Banco
 
