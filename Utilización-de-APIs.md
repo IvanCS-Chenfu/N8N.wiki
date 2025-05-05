@@ -82,12 +82,17 @@ En ella pondremos el token
 
 ![image](https://github.com/user-attachments/assets/69952081-daae-4467-aa75-122d556f2ce1)
 
-Finalmente, para enviar datos a telegram desde N8N necesitaremos poner la id del bot al que le queremos enviar la información.
+Finalmente, para enviar datos a telegram desde N8N necesitaremos poner la ID del bot al que le queremos enviar la información.
 
 ![image](https://github.com/user-attachments/assets/0bb9163f-09cc-45cb-89b1-85ef030a41e1)
 
 
 ## Prueba
+El flujo anterior se ha completado y los campos del nodo "send Message" se han cambiado por los siguientes.
+![image](https://github.com/user-attachments/assets/b0984d58-3147-4150-93ba-bafe65b49b4b)
+
+Esto hace que el bot de telegram devuelva el mismo mensaje que el usuario le haya enviado.
+(Al ejecutar un flujo, se puede observar todo lo que ha ocurrido en él en la pestaña superior de "Executions")
 
 # Whatsapp
 # Open AI
