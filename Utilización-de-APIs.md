@@ -90,5 +90,62 @@ cloudflared --version
 ```
 
 ### Cambio de Alias
+Queremos que al ejecutar el comando ```start_n8n``` en la terminal, se inicie todo de forma automática. Para ello tendremos que cambiar el alias.
+
+Como el alias es muy grande borraremos las 3 lineas de código que añadimos al principio en el archivo "~/.bashrc".
+Crearemos el archivo "~/bash_aliases" con el fin de poner todos los alias ahí.
+```bash
+nano ~/.bash_aliases
+```
+
+Dentro del archivo añadimos estas lineas
+```yaml
+# Alias para controlar el servidor n8n
+alias start_n8n='
+cd ~/n8n-docker && \
+docker-compose up -d && \
+sleep 5 && \
+cloudflared tunnel --url http://localhost:5678 > ~/cloudflared_log.txt &
+sleep 8 && \
+URL=$(grep -o "https://[^ ]*" ~/cloudflared_log.txt | head -n 1) && \
+curl -X POST -H "Content-Type: application/json" -d "{\"url\":\"$URL\"}" http://localhost:5678/webhook/cloudflared-capture
+'
+
+alias stop_n8n='cd ~/n8n-docker && docker-compose down'
+alias status_n8n='cd ~/n8n-docker && docker-compose ps'
+```
+
+Una vez escrito pulsaremos ```Ctrl + O``` y luego ```Enter``` para guardar el archivo y, finalmente, ```Ctrl + X``` para cerrarlo
+
+El alias ```start_n8n``` hace lo siguiente
+- Se mueve a la carpeta donde tienes docker-compose.yml: cd ~/n8n-docker
+- Levanta los servicios (n8n) en segundo plano: docker-compose up -d
+- Espera 5 segundos para que n8n arranque: sleep 5
+- Crea un túnel HTTPS y guarda el log en cloudflared_log.txt: cloudflared tunnel ...
+- Espera que cloudflared genere la URL: sleep 8
+- Extrae la primera URL HTTPS que aparezca en el log: grep ...
+- Envía esa URL al webhook de n8n para actualizar docker-compose.yml: curl -X POST ...
+
+Para actualizar el archivo escribiremos
+```bash
+source ~/.bash_aliases
+```
+
+Por ahora no haremos nada más
 
 ### Flujo de Automatización
+1. Creamos un nodo Webhook con la siguiente configuración:
+
+![image](https://github.com/user-attachments/assets/58b6650b-4d9c-47a1-80c0-a7d5faa31078)
+
+2. Creamos un nodo Code con el siguiente código
+```javascript
+return [
+  {
+    json: {
+      url: $json.url
+    }
+  }
+];
+/home/chenfus/n8n-docker
+```
