@@ -89,10 +89,12 @@ Finalmente, para enviar datos a telegram desde N8N necesitaremos poner la ID del
 
 ## Prueba
 El flujo anterior se ha completado y los campos del nodo "send Message" se han cambiado por los siguientes.
+
 ![image](https://github.com/user-attachments/assets/b0984d58-3147-4150-93ba-bafe65b49b4b)
 
 Esto hace que el bot de telegram devuelva el mismo mensaje que el usuario le haya enviado.
 (Al ejecutar un flujo, se puede observar todo lo que ha ocurrido en él en la pestaña superior de "Executions")
+
 ![image](https://github.com/user-attachments/assets/40b1fc78-b907-470e-b626-32beacd79161)
 
 
