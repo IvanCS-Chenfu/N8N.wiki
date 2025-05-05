@@ -39,7 +39,6 @@ Una vez instalado añadimos el siguiente alias.
 nano ~/.bash_aliases
 ```
 ```bash
-Tú dijiste:
 alias cloudflared_n8n='
 pkill -f "cloudflared tunnel" 2>/dev/null
 echo "🌐 Iniciando nuevo túnel con Cloudflared..."
