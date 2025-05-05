@@ -149,6 +149,11 @@ Utilizando Twilio no se puede automatizar el hecho de poner la URL nueva dada po
 Ha de ponerse de forma manual.
 
 ## Prueba
+Los nodos se han configurado como se ha dicho anteriormente. Prueba de ello es la siguiente.
+
+![image](https://github.com/user-attachments/assets/de274edd-daa9-48b8-a37d-3ea43dd91f5a)
+
+
 # Open AI
 # Google Drive
 # Banco
