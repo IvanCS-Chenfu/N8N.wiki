@@ -1,9 +1,10 @@
 # Prerequisitos
 - Ubuntu
-Es recomendable tener una partición en tu ordenador en la cual tengas el sistema operativo. Sin embargo, utilizando una cierta configuración, es posible realizarlo en una Máquina Virtual
+Es recomendable tener una partición en tu ordenador en la cual tengas el sistema operativo. Sin embargo, utilizando una cierta configuración, es posible realizarlo en una Máquina Virtual (es necesario configurar la red de la máquina virtual como "Bridge" o como "Port Forwarding"). En este repositorio hablaremos de la instalación de N8N en un Sistema Operativo Ubuntu real.
 
 # Instalación
-## Sistema Operativo Ubuntu
+## Docker
+En cuanto la instalación, este método es más sencillo. Sin embargo, si vas a realizar flujos más complejos (como los que se ven en esta Wiki) es recomendable instalar N8N de forma nativa.
 
 ### 1. Actualización del sistema
 Empezaremos con una actualización del sistema operativo usando
@@ -120,9 +121,8 @@ status_n8n
 ```
 
 
-## Máquina Virtual Ubuntu
-Si en vez de utilizar un sistema ubuntu original es utilizado una máquina virtual, la instalación es exáctamente igual.
-Sin embargo, es necesario configurar la red de la máquina virtual como "Bridge" o como "Port Forwarding".
+## N8N de Forma Nativa
+Es lo más recomendable si te quieres introducir en proyectos serios y tener un control total sobre los flujos de N8N.
 
 # Iniciar N8N
 
@@ -137,3 +137,64 @@ Finalmente en el buscador del navegador se escribirá
 ```
 http://[IP-ubuntu]:5678
 ```
+
+# Desinstalar
+## Docker
+### 1. Parar los Contenedores
+Esto detiene y elimina los contenedores en ejecución (pero no borra archivos aún)
+```bash
+cd ~/n8n-docker
+docker-compose down
+```
+
+### 2. Verificar los Contenedores Activos y Eliminarlos
+```bash
+sudo docker ps -a
+```
+El comando anterior da un listado de los contenedores activos. El cammpo "NAMES será necesario para eliminar el contenedor.
+Primero pararemos el contenedor y finalmente lo eliminaremos
+```bash
+sudo docker stop <CONTAINER ID>
+```
+```bash
+sudo docker rm <CONTAINER ID>
+```
+Siendo ```<CONTAINER ID>``` la id obtenida con el comando anterior.
+
+### 3. Eliminar Imágenes, Volúmenes y Redes
+Borrar la Imagen
+```bash
+sudo docker rmi n8nio/n8n
+```
+Borrar el Volumen de Datos (si existe)
+```bash
+sudo docker volume ls -qf dangling=true | xargs -r sudo docker volume rm
+```
+Esto puede dar error si no hay nada que borrar (es decir, ya está borrado o nunca se creó)
+
+### 4. Borrar el Directorio del Proyecto
+Solo haz esto si no necesitas respaldar los flujos, credenciales o datos:
+```bash
+cd ~
+rm -rf ~/n8n-docker
+```
+### 4. Desinstalar Docker y Docker Compose
+```bash
+sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-compose-plugin
+sudo apt purge docker docker.io docker-compose docker-compose-plugin
+sudo apt-get autoremove --purge -y
+sudo rm -rf /var/lib/docker /etc/docker ~/.docker
+```
+También puedes quitar el binario manual si lo instalaste así:
+```bash
+sudo rm /usr/bin/docker
+sudo rm /usr/bin/docker-compose
+```
+Para la imagen, comprueba si el path es correcto con ```which docker``` y ```which docker-compose```
+
+### 5. Comprobar si se ha Desinstalado
+```bash
+docker --version
+docker-compose --version
+```
+Ambos deberían devolver algo como ```command not found``` o ```No existe el archivo o el directorio```.
