@@ -124,6 +124,77 @@ status_n8n
 ## N8N de Forma Nativa
 Es lo más recomendable si te quieres introducir en proyectos serios y tener un control total sobre los flujos de N8N.
 
+### 1. Actualización del sistema
+Empezaremos con una actualización del sistema operativo usando
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+### 2. Instalar Node.js
+La versión recomendada por n8n es la v18
+```bash
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+```bash
+node -v
+npm -v
+```
+
+### 3. Instalar N8N de forma Global
+Esto permite que se pueda ejecutar N8N desde cualquier lugar del sistema.
+```bash
+sudo npm install n8n -g
+```
+
+### 4. Activar Autenticación Básica (Opcional)
+Esto es debido a que n8n se lanza sin contraseña (peligroso si lo explones a internet).
+```bash
+export N8N_BASIC_AUTH_ACTIVE=true
+export N8N_BASIC_AUTH_USER=Usuario_que_desees
+export N8N_BASIC_AUTH_PASSWORD=Contraseña_que_desees
+n8n
+```
+
+### 5. Tener N8N Activo aunque se Cierre la Terminal
+Se instalará "pw2" 
+```bash
+sudo npm install -g pm2
+```
+Se aplicará lo descrito a "n8n"
+```bash
+pm2 start n8n --name n8n
+pm2 save
+```
+
+### 6. Activar N8N al arrancar Ubuntu
+```bash
+pm2 startup
+```
+Esto devolverá una linea parecida a ```sudo env ...``` la cual se deberá copiar y ejecutar en la terminal
+
+Finalmente (Opcional) se creará un archivo ".env" para guardar la configuración del entorno separada del sistema y bien organizada.
+```bash
+mkdir ~/n8n-config
+cd ~/n8n-config
+nano .env
+```
+
+En el archivo se añadirán las siguientes lineas
+```env
+N8N_BASIC_AUTH_ACTIVE=true
+N8N_BASIC_AUTH_USER=admin
+N8N_BASIC_AUTH_PASSWORD=clave_segura
+N8N_PORT=5678
+```
+
+Se ejecuta el siguiente comando en la terminal para configurar N8N.
+```bash
+pm2 start n8n --name n8n --env ~/n8n-config/.env
+pm2 save
+```
+
 # Iniciar N8N
 
 Una vez iniciado el servido N8N deberemos abrirlo en el navegador con el fin de poder crear y editar nuestros flujos
