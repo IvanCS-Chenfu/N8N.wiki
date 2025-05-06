@@ -180,6 +180,39 @@ Se puede observaro como para responder el segundo mensaje tiene la información 
 ![image](https://github.com/user-attachments/assets/6947563e-e041-48ed-a96d-91970fb2f938)
 
 # Google Drive
+
+## Credenciales
+Para obtener las credenciales deberemos acceder al siguiente enlace [https://console.cloud.google.com](https://console.cloud.google.com). 
+Una vez registrados creamos un nuevo proyecto.
+
+![image](https://github.com/user-attachments/assets/04094892-df1f-4bf0-af05-157ac3ecad5c)
+
+Tras crear el proyecto accedemos a ```APIs y servicios > Biblioteca```
+
+![image](https://github.com/user-attachments/assets/d36cd54c-ca27-4bea-b40e-002e9fd536ba)
+
+Buscaremos la API deseada (en nuestro caso "Google Sheets API") y la habilitaremos.
+
+Ya habilitada, accederemos al apartado de "Credenciales"
+
+![image](https://github.com/user-attachments/assets/a1bfcd8b-66c7-4126-8472-164fea818d80)
+
+En la parte superior crearemos una nueva credencial del tipo "Cuenta de servicio"
+
+![image](https://github.com/user-attachments/assets/61751253-c376-4e86-8b03-c9f84fec4289)
+
+Una vez creada, accederemos a ella y nos dirigiremos al apartado de "Claves". Crearemos una nueva clave pulsando "Agregar clave".
+
+![image](https://github.com/user-attachments/assets/538fcdb3-1fef-4ccc-8156-9b4ff5d41e6a)
+
+Esta clave será de tipo JSON. Al crearla se descargarán las credenciales ("client_email" y "private_key") que se utilizarán en N8N.
+
+Finalmente, las hojas de cálculo que queramos utilizar en N8N se deberán compartir con el email dado por el campo "client_email" con permisos de "Editor".
+
+
+## Nodos
+## Prueba
+
 # Banco
 
 # Necesidades
