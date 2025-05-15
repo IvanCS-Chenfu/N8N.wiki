@@ -16,7 +16,7 @@ Ya dentro del bot le damos al botón de "Start" (en caso de que no haya, escribi
 
 Una vez hablado con el bot, escribiremos en el navegador lo siguiente: ```https://api.telegram.org/bot<tu_token>/getUpdates```. Siendo <tu_toketn> la cadena de caracteres dada en el último mensaje del BotFather. En el caso del ejemplo, la url será: ```https://api.telegram.org/bot7784741050:AAGERvPXwgMG-zzo9i6oLltrxBCikyqK8tg/getUpdates```.
 
-Se mostrará una "id" la cual, junto al token, serán las credenciales necesarias en N8N
+Se mostrará una "id" la cual, junto al token, serán las credenciales necesarias en N8N. Si no aparece, volved a escribirle al bot y recargar la página.
 
 ![image](https://github.com/user-attachments/assets/05818c5c-950e-44fa-b8c4-f69ef8be3c6e)
 
